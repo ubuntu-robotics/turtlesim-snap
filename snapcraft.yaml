@@ -1,14 +1,29 @@
 name: turtlesim
+title: Turtlesim
 base: core24
 version: '1.0.0'
-summary: ROS 2 turtlesim as a snap
+summary: ROS 2 turtlesim simulator and keyboard teleop
 description: |
-  Snap package for the ROS 2 turtlesim graphical demo application.
+  turtlesim is the classic ROS 2 learning simulator: a small 2D window where
+  a turtle moves around and draws its path. It is used throughout the
+  official ROS 2 tutorials to demonstrate nodes, topics, services and
+  actions.
 
-  This snap exposes an app entrypoint that launches turtlesim_node.
+  This snap bundles ROS 2 Jazzy turtlesim and provides two commands:
+
+  - turtlesim: starts the simulator window (turtlesim_node).
+  - turtlesim.teleop: a terminal keyboard controller (turtle_teleop_key)
+    that drives the turtle with the arrow keys.
+
+  Any other ROS 2 node that can discover the simulator over DDS and uses
+  the same ROS_DOMAIN_ID can also drive the turtle or read its pose.
 license: BSD-3-Clause
 grade: stable
 confinement: strict
+website: https://docs.ros.org/en/jazzy/p/turtlesim/
+source-code: https://github.com/ubuntu-robotics/turtlesim-snap
+issues: https://github.com/ubuntu-robotics/turtlesim-snap/issues
+contact: https://github.com/ubuntu-robotics/turtlesim-snap/issues
 
 platforms:
   amd64:
@@ -38,3 +53,12 @@ apps:
     extensions:
       - ros2-jazzy
       - gnome
+
+  teleop:
+    command: opt/ros/jazzy/lib/turtlesim/turtle_teleop_key
+    plugs:
+      - network
+      - network-bind
+      - shared-memory
+    extensions:
+      - ros2-jazzy
