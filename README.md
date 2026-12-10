@@ -1,26 +1,51 @@
 # turtlesim-snap
 
-Snap packaging for the ROS 2 `turtlesim` graphical application on Ubuntu Core 24.
+Snap packaging for the ROS 2 Jazzy `turtlesim` simulator, built on `core24`
+with strict confinement for `amd64` and `arm64`.
 
-## Build locally
+## Apps
+
+| Command | Description |
+|---|---|
+| `turtlesim` | Starts the simulator window (`turtlesim_node`). |
+| `turtlesim.teleop` | Terminal keyboard teleop (`turtle_teleop_key`). Arrow keys drive the turtle. |
+
+## Build
 
 ```bash
-snapcraft
+snapcraft pack
 ```
 
-## Install locally
+## Install
 
 ```bash
 sudo snap install ./turtlesim_*.snap --dangerous
 ```
 
-## Launch
+## Run
+
+In one terminal, start the simulator:
 
 ```bash
-snap run turtlesim.turtlesim
+snap run turtlesim
 ```
+
+In a second terminal, drive the turtle with the arrow keys:
+
+```bash
+snap run turtlesim.teleop
+```
+
+Both apps communicate over DDS, so other ROS 2 nodes can also drive the
+turtle or read its pose, as long as they can discover the simulator over
+DDS and use the same `ROS_DOMAIN_ID`.
 
 ## Notes
 
-- This snap uses `core24` and the `ros2-jazzy` extension.
-- Because `turtlesim` is graphical, the app also uses the `kde-neon-6` extension and plugs `x11`, `wayland`, and `opengl`.
+- Built on `core24` with the `ros2-jazzy` extension. `turtlesim` also uses
+  the `gnome` extension for its Qt GUI runtime; `turtlesim.teleop` is a
+  terminal app with no GUI dependencies.
+- Both apps plug `network`, `network-bind`, and `shared-memory` for DDS
+  transport.
+- Snap Store categories aren't part of `snapcraft.yaml` and must be set in
+  the Snap Store web dashboard.
